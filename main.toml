@@ -14,36 +14,6 @@ enabled = true
 
 ##
 
-
-[[stack]]
-name = "base-mgr"
-template = true
-[stack.config]
-server = "mgr"
-auto_update = true
-linked_repo = "homelab"
-environment = """
-DOMAINNAME=[[DOMAINNAME]]
-TZ=[[TZ]]
-PUID=[[PUID]]
-PGID=[[PGID]]
-DOCKERDATA=[[DOCKERDATA_MGR]]
-MEDIAROOT=[[MEDIAROOT]]
-"""
-
-
-[[stack]]
-name = "base-nas"
-[stack.config]
-server = "nas"
-linked_repo = "homelab"
-environment = """
-DOMAINNAME=[[DOMAINNAME]]
-TZ=[[TZ]]
-PUID=[[PUID]]
-PGID=[[PGID]]
-DOCKERDATA=[[DOCKERDATA_NAS]]
-MEDIAROOT=[[MEDIAROOT]]
 """
 
 [[stack]]
@@ -212,17 +182,17 @@ DOCKERDATA=[[DOCKERDATA_MGR]]/omada
 ##
 
 [[stack]]
-name = "overseerr"
+name = "seerr"
 [stack.config]
 server = "nas"
 linked_repo = "homelab"
-run_directory = "overseerr"
+run_directory = "seerr"
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
 PUID=[[PUID]]
 PGID=[[PGID]]
-DOCKERDATA=[[DOCKERDATA_NAS]]/overseerr
+DOCKERDATA=[[DOCKERDATA_NAS]]/seerr
 """
 
 ##
@@ -238,7 +208,6 @@ DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
 PUID=[[PUID]]
 PGID=[[PGID]]
-CONFIGROOT=[[CONFIGROOT]]
 MEDIAROOT=[[MEDIAROOT]]
 """
 
