@@ -14,8 +14,6 @@ enabled = true
 
 ##
 
-"""
-
 [[stack]]
 name = "authentik"
 [stack.config]
