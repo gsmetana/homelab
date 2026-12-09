@@ -14,6 +14,38 @@ enabled = true
 
 ##
 
+
+[[stack]]
+name = "base-mgr"
+template = true
+[stack.config]
+server = "mgr"
+auto_update = true
+linked_repo = "homelab"
+environment = """
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_MGR]]
+MEDIAROOT=[[MEDIAROOT]]
+"""
+
+
+[[stack]]
+name = "base-nas"
+[stack.config]
+server = "nas"
+linked_repo = "homelab"
+environment = """
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]
+MEDIAROOT=[[MEDIAROOT]]
+"""
+
 [[stack]]
 name = "authentik"
 [stack.config]
@@ -50,11 +82,22 @@ MEDIAROOT=[[MEDIAROOT]]
 ##
 
 [[stack]]
-name = "cloudflared"
+name = "cloudflared-mgr"
 [stack.config]
 server = "mgr"
 linked_repo = "homelab"
-run_directory = "cloudflared"
+run_directory = "cloudflared-mgr"
+environment = """
+TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
+"""
+##
+
+[[stack]]
+name = "cloudflared-nas"
+[stack.config]
+server = "nas"
+linked_repo = "homelab"
+run_directory = "cloudflared-nas"
 environment = """
 TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
 """
