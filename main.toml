@@ -20,16 +20,15 @@ name = "base-mgr"
 template = true
 [stack.config]
 server = "mgr"
-poll_for_updates = true
+auto_update = true
 linked_repo = "homelab"
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
 PUID=[[PUID]]
 PGID=[[PGID]]
-DOCKERROOT=[[DOCKERDATA_MGR]]
-EMAIL_HOST=[[EMAIL_HOST]]
-EMAIL_FROM=[[EMAIL_FROM]]
+DOCKERDATA=[[DOCKERDATA_MGR]]
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 
@@ -37,28 +36,30 @@ EMAIL_FROM=[[EMAIL_FROM]]
 name = "base-nas"
 [stack.config]
 server = "nas"
-poll_for_updates = true
 linked_repo = "homelab"
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
 PUID=[[PUID]]
 PGID=[[PGID]]
-DOCKERROOT=[[DOCKERDATA_NAS]]
+DOCKERDATA=[[DOCKERDATA_NAS]]
 MEDIAROOT=[[MEDIAROOT]]
-EMAIL_HOST=[[EMAIL_HOST]]
-EMAIL_FROM=[[EMAIL_FROM]]
 """
 
 [[stack]]
 name = "authentik"
 [stack.config]
-template_name = "base-mgr"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "authentik"
 environment = """
 AUTHENTIK_POSTGRESQL_PASSWORD=[[AUTHENTIK_POSTGRESQL_PASSWORD]]
 AUTHENTIK_SECRET_KEY=[[AUTHENTIK_SECRET_KEY]]
-DOCKERDATA=[[DOCKERROOT]]/authentik
+DOMAINNAME=[[DOMAINNAME]]
+EMAIL_HOST=[[EMAIL_HOST]]
+EMAIL_FROM=[[EMAIL_FROM]]
+
+DOCKERDATA=[[DOCKERDATA_MGR]]/authentik
 """
 
 ##
@@ -66,10 +67,16 @@ DOCKERDATA=[[DOCKERROOT]]/authentik
 [[stack]]
 name = "bazarr"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "bazarr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/bazarr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/bazarr
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -77,7 +84,8 @@ DOCKERDATA=[[DOCKERROOT]]/bazarr
 [[stack]]
 name = "cloudflared-mgr"
 [stack.config]
-template_name = "base-mgr"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "cloudflared-mgr"
 environment = """
 TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
@@ -87,7 +95,8 @@ TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
 [[stack]]
 name = "cloudflared-nas"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "cloudflared-nas"
 environment = """
 TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
@@ -98,7 +107,8 @@ TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
 [[stack]]
 name = "gluetun"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "gluetun"
 pre_deploy.command = """
 GSP_GTN_API_KEY=[[GSP_GTN_API_KEY]]
@@ -111,7 +121,11 @@ echo 'apikey = "'$GSP_GTN_API_KEY'"' >> config.toml
 """
 pre_deploy.shell_mode = false
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/gluetun
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/gluetun
 
 WIREGUARD_PRIVATE_KEY=[[WIREGUARD_PRIVATE_KEY]]
 """
@@ -119,12 +133,35 @@ WIREGUARD_PRIVATE_KEY=[[WIREGUARD_PRIVATE_KEY]]
 ##
 
 [[stack]]
+name = "jackett"
+[stack.config]
+server = "nas"
+linked_repo = "homelab"
+run_directory = "jackett"
+environment = """
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/jackett
+MEDIAROOT=[[MEDIAROOT]]
+"""
+
+##
+
+[[stack]]
 name = "lidarr"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "lidarr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/lidarr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/lidarr
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -132,10 +169,15 @@ DOCKERDATA=[[DOCKERROOT]]/lidarr
 [[stack]]
 name = "lounge"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "lounge"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/lounge
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/lounge
 """
 
 ##
@@ -143,10 +185,13 @@ DOCKERDATA=[[DOCKERROOT]]/lounge
 [[stack]]
 name = "lsa-raid"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "lsa-raid"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/raid
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/raid
 LSA_ROOT_PASSWORD=[[LSA_ROOT_PASSWORD]]
 """
 
@@ -156,21 +201,28 @@ LSA_ROOT_PASSWORD=[[LSA_ROOT_PASSWORD]]
 name = "omada"
 description = "I don't think traefik reverse proxy is working for this... may need to access at https://<mgr ip>:8043"
 [stack.config]
-template_name = "base-nas"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "omada"
 environment = """
+DOMAINNAME=[[DOMAINNAME]]
 DOCKERDATA=[[DOCKERDATA_MGR]]/omada
 """
 
 ##
 
 [[stack]]
-name = "seerr"
+name = "overseerr"
 [stack.config]
-template_name = "base-nas"
-run_directory = "seerr"
+server = "nas"
+linked_repo = "homelab"
+run_directory = "overseerr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/seerr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/overseerr
 """
 
 ##
@@ -178,9 +230,16 @@ DOCKERDATA=[[DOCKERROOT]]/seerr
 [[stack]]
 name = "plex"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "plex"
 environment = """
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+CONFIGROOT=[[CONFIGROOT]]
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -188,13 +247,16 @@ environment = """
 [[stack]]
 name = "postfix"
 [stack.config]
-template_name = "base-mgr"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "postfix"
 environment = """
+TZ=[[TZ]]
 RELAY_USER=[[RELAY_USER]]
 RELAY_PASS=[[RELAY_PASS]]
 TEST_EMAIL=[[TEST_EMAIL]]
 EMAIL_FROM=[[EMAIL_FROM]]
+DOMAINNAME=[[DOMAINNAME]]
 """
 
 ##
@@ -202,10 +264,15 @@ EMAIL_FROM=[[EMAIL_FROM]]
 [[stack]]
 name = "prowlarr"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "prowlarr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/prowlarr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/prowlarr
 """
 
 ##
@@ -213,10 +280,16 @@ DOCKERDATA=[[DOCKERROOT]]/prowlarr
 [[stack]]
 name = "qbittorrent"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "qbittorrent"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/qbittorrent
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/qbittorrent
+MEDIAROOT=[[MEDIAROOT]]
 
 GSP_GTN_API_KEY=[[GSP_GTN_API_KEY]]
 """
@@ -226,10 +299,16 @@ GSP_GTN_API_KEY=[[GSP_GTN_API_KEY]]
 [[stack]]
 name = "qui"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "qui"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/qui
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/qui
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -237,10 +316,16 @@ DOCKERDATA=[[DOCKERROOT]]/qui
 [[stack]]
 name = "radarr"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "radarr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/radarr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/radarr
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -248,10 +333,16 @@ DOCKERDATA=[[DOCKERROOT]]/radarr
 [[stack]]
 name = "sonarr"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "sonarr"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/sonarr
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/sonarr
+MEDIAROOT=[[MEDIAROOT]]
 """
 
 ##
@@ -259,10 +350,15 @@ DOCKERDATA=[[DOCKERROOT]]/sonarr
 [[stack]]
 name = "tautulli"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "tautulli"
 environment = """
-DOCKERDATA=[[DOCKERROOT]]/tautulli
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/tautulli
 """
 
 ##
@@ -270,7 +366,8 @@ DOCKERDATA=[[DOCKERROOT]]/tautulli
 [[stack]]
 name = "traefik"
 [stack.config]
-template_name = "base-mgr"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "traefik"
 config_files = [
   { path = "config/traefik.template" },
@@ -284,9 +381,10 @@ sed -e 's/$DOMAINNAME/[[DOMAINNAME]]/g'  rules/middlewares-authentik.template > 
 """
 pre_deploy.shell_mode = false
 environment = """
+DOMAINNAME=[[DOMAINNAME]]
 CLOUDFLARE_DNS_API_TOKEN=[[CLOUDFLARE_DNS_API_TOKEN]]
 CLOUDFLARE_EMAIL=[[CLOUDFLARE_EMAIL]]
-DOCKERDATA=[[DOCKERROOT]]/traefik3
+DOCKERDATA=[[DOCKERDATA_MGR]]/traefik3
 """
 
 ##
@@ -294,7 +392,8 @@ DOCKERDATA=[[DOCKERROOT]]/traefik3
 [[stack]]
 name = "traefik-kop-nas"
 [stack.config]
-template_name = "base-nas"
+server = "nas"
+linked_repo = "homelab"
 run_directory = "traefik-kop-nas"
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
@@ -305,12 +404,14 @@ DOMAINNAME=[[DOMAINNAME]]
 [[stack]]
 name = "vaultwarden"
 [stack.config]
-template_name = "base-mgr"
+server = "mgr"
+linked_repo = "homelab"
 run_directory = "vaultwarden"
 environment = """
+DOMAINNAME=[[DOMAINNAME]]
 EMAIL_HOST=[[EMAIL_HOST]]
 EMAIL_FROM=[[EMAIL_FROM]]
-DOCKERDATA=[[DOCKERROOT]]/vaultwarden
+DOCKERDATA=[[DOCKERDATA_MGR]]/vaultwarden
 """
 
 ##
