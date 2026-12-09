@@ -59,7 +59,7 @@ linked_repo = "homelab"
 run_directory = "cloudflared-mgr"
 poll_for_updates = true
 environment = """
-TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
+TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN_MGR]]
 """
 ##
 
@@ -71,7 +71,7 @@ linked_repo = "homelab"
 run_directory = "cloudflared-nas"
 poll_for_updates = true
 environment = """
-TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN]]
+TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN_NAS]]
 """
 
 ##
