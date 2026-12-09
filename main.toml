@@ -114,7 +114,7 @@ IMMICH_VERSION=v3
 DB_PASSWORD=postgres
 DB_USERNAME=postgres
 DB_DATABASE_NAME=immich
-'''
+"""
 
 ##
 
