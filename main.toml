@@ -35,7 +35,6 @@ EMAIL_FROM=[[EMAIL_FROM]]
 
 [[stack]]
 name = "base-nas"
-template = true
 [stack.config]
 server = "nas"
 poll_for_updates = true
