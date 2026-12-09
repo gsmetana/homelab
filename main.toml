@@ -97,23 +97,24 @@ DOCKERDATA=[[DOCKERDATA_NAS]]/gluetun
 
 WIREGUARD_PRIVATE_KEY=[[WIREGUARD_PRIVATE_KEY]]
 """
-
 ##
 
 [[stack]]
-name = "jackett"
+name = "immich"
 [stack.config]
 server = "nas"
 linked_repo = "homelab"
-run_directory = "jackett"
+run_directory = "immich"
 environment = """
-DOMAINNAME=[[DOMAINNAME]]
+UPLOAD_LOCATION=/srv/sata/immich
+DB_DATA_LOCATION=[[DOCKERDATA_NAS]]/immich
 TZ=[[TZ]]
-PUID=[[PUID]]
-PGID=[[PGID]]
-DOCKERDATA=[[DOCKERDATA_NAS]]/jackett
-MEDIAROOT=[[MEDIAROOT]]
-"""
+DOMAINNAME=[[DOMAINNAME]]
+IMMICH_VERSION=v3
+DB_PASSWORD=postgres
+DB_USERNAME=postgres
+DB_DATABASE_NAME=immich
+'''
 
 ##
 
