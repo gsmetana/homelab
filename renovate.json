@@ -2,5 +2,27 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "automerge": true,
+  "platformAutomerge": true,
+  "minimumReleaseAge": "3 days",
+  "docker-compose": {
+    "managerFilePatterns": [
+      "(^|/)docker-compose\\.ya?ml$",
+      "(^|/)compose\\.ya?ml$",
+      "(^|/)[^/]+\\.compose\\.ya?ml$"
+    ]
+  },
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "*qbittorrent*",
+        "*gluetun*"
+      ],
+      "automerge": false
+    }
   ]
 }
