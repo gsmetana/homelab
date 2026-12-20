@@ -6,7 +6,7 @@
 services:
 
   traefik:
-    image: traefik:v3.6.1
+    image: traefik:v3.8.2
     container_name: traefik
     #user: ${PUID}:${PGID}
     restart: unless-stopped
