@@ -1,7 +1,7 @@
 services:
 
   gluetun:
-    image: ghcr.io/qdm12/gluetun:latest  # Uses the latest Gluetun VPN image
+    image: ghcr.io/qdm12/gluetun@sha256:5f3fbeee9c88d36530d47d1cabbf8b3878a79f17d3d47c4657451fe709b53bbc
     #: qmcgaw/gluetun:pr-3208
     container_name: gluetun  # Assigns a fixed name to the container for easy reference
     restart: unless-stopped  # Ensures Gluetun restarts if it crashes

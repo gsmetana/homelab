@@ -1,7 +1,7 @@
 services:
   cloudflared-mgr:
     container_name: cloudflared-mgr
-    image: cloudflare/cloudflared
+    image: cloudflare/cloudflared:2026.12.2
     restart: unless-stopped
     command: tunnel run
     environment:

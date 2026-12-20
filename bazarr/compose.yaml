@@ -1,7 +1,7 @@
 services:
   bazarr:
     container_name: bazarr
-    image: linuxserver/bazarr:latest
+    image: linuxserver/bazarr:v1.6.3-ls377
     restart: unless-stopped
     environment:
       - PUID=$PUID

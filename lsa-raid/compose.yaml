@@ -14,7 +14,7 @@ services:
       - ROOT_PASSWORD=${LSA_ROOT_PASSWORD}
       - WEB_PORT=2463
       - LSA_PORT=9000
-    image: mecjay12/lsa
+    image: mecjay12/lsa:ubuntu_008.018.012.000
     labels:
       - "traefik.enable=true"     
       # web      

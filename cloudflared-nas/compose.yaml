@@ -1,7 +1,7 @@
 services:
   cloudflared-nas:
     container_name: cloudflared-nas
-    image: cloudflare/cloudflared
+    image: cloudflare/cloudflared:2026.12.2
     restart: unless-stopped
     command: tunnel run
     environment:

@@ -1,6 +1,6 @@
 services:
   tautulli:
-    image: linuxserver/tautulli:latest
+    image: linuxserver/tautulli:v2.19.2-ls257
     container_name: tautulli
     environment:
       - PUID=$PUID

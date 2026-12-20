@@ -1,7 +1,7 @@
 services:
   traefik-kop:
     container_name: "traefik-kop-nas"
-    image: "ghcr.io/jittering/traefik-kop:latest"
+    image: "ghcr.io/jittering/traefik-kop:0.22.0"
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

@@ -1,7 +1,7 @@
 services:
   sonarr:
     container_name: sonarr
-    image: linuxserver/sonarr:latest
+    image: linuxserver/sonarr:4.0.20.3014-ls10
     restart: unless-stopped
     environment:
       - PUID=$PUID

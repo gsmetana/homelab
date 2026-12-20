@@ -1,7 +1,7 @@
 services:
   
   postfixrelay:
-    image: loganmarchione/docker-postfixrelay:latest
+    image: loganmarchione/docker-postfixrelay:1.6.2
     container_name: postfix-relay
     restart: always
     environment:
