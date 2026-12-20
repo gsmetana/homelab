@@ -6,6 +6,11 @@
   "automerge": true,
   "platformAutomerge": true,
   "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"]
+  },
+  "osvVulnerabilityAlerts": true,
   "docker-compose": {
     "managerFilePatterns": [
       "(^|/)docker-compose\\.ya?ml$",
@@ -15,14 +20,18 @@
   },
   "packageRules": [
     {
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "*qbittorrent*",
-        "*gluetun*"
-      ],
-      "automerge": false
+      "description": "Fast-track security/CVE updates past minimumReleaseAge",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "minor", "digest"],
+      "minimumReleaseAge": "0 days",
+      "automerge": true
+    },
+    {
+      "description": "Keep qbittorrent manual",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["*qbittorrent*"],
+      "automerge": false,
+      "minimumReleaseAge": "3 days"
     }
   ]
 }
