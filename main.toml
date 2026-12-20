@@ -18,9 +18,9 @@ enabled = true
 name = "authentik"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "authentik"
-poll_for_updates = true
 environment = """
 AUTHENTIK_POSTGRESQL_PASSWORD=[[AUTHENTIK_POSTGRESQL_PASSWORD]]
 AUTHENTIK_SECRET_KEY=[[AUTHENTIK_SECRET_KEY]]
@@ -37,9 +37,9 @@ DOCKERDATA=[[DOCKERDATA_MGR]]/authentik
 name = "bazarr"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "bazarr"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -55,21 +55,22 @@ MEDIAROOT=[[MEDIAROOT]]
 name = "cloudflared-mgr"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "cloudflared-mgr"
-poll_for_updates = true
 environment = """
 TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN_MGR]]
 """
+
 ##
 
 [[stack]]
 name = "cloudflared-nas"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "cloudflared-nas"
-poll_for_updates = true
 environment = """
 TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN_NAS]]
 """
@@ -80,9 +81,9 @@ TUNNEL_TOKEN=[[CF_TUNNEL_TOKEN_NAS]]
 name = "gluetun"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "gluetun"
-poll_for_updates = true
 pre_deploy.command = """
 GSP_GTN_API_KEY=[[GSP_GTN_API_KEY]]
 
@@ -102,15 +103,16 @@ DOCKERDATA=[[DOCKERDATA_NAS]]/gluetun
 
 WIREGUARD_PRIVATE_KEY=[[WIREGUARD_PRIVATE_KEY]]
 """
+
 ##
 
 [[stack]]
 name = "immich"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "immich"
-poll_for_updates = true
 environment = """
 UPLOAD_LOCATION=/srv/sata/immich
 DB_DATA_LOCATION=[[DOCKERDATA_NAS]]/immich
@@ -128,9 +130,9 @@ DB_DATABASE_NAME=immich
 name = "lidarr"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "lidarr"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -146,9 +148,9 @@ MEDIAROOT=[[MEDIAROOT]]
 name = "lounge"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "lounge"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -163,9 +165,9 @@ DOCKERDATA=[[DOCKERDATA_NAS]]/lounge
 name = "lsa-raid"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "lsa-raid"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -180,9 +182,9 @@ name = "omada"
 description = "I don't think traefik reverse proxy is working for this... may need to access at https://<mgr ip>:8043"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "omada"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 DOCKERDATA=[[DOCKERDATA_MGR]]/omada
@@ -191,29 +193,12 @@ DOCKERDATA=[[DOCKERDATA_MGR]]/omada
 ##
 
 [[stack]]
-name = "seerr"
-[stack.config]
-server = "nas"
-linked_repo = "homelab"
-run_directory = "seerr"
-poll_for_updates = true
-environment = """
-DOMAINNAME=[[DOMAINNAME]]
-TZ=[[TZ]]
-PUID=[[PUID]]
-PGID=[[PGID]]
-DOCKERDATA=[[DOCKERDATA_NAS]]/seerr
-"""
-
-##
-
-[[stack]]
 name = "plex"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "plex"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -228,9 +213,9 @@ MEDIAROOT=[[MEDIAROOT]]
 name = "postfix"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "postfix"
-poll_for_updates = true
 environment = """
 TZ=[[TZ]]
 RELAY_USER=[[RELAY_USER]]
@@ -246,9 +231,9 @@ DOMAINNAME=[[DOMAINNAME]]
 name = "prowlarr"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "prowlarr"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -263,9 +248,9 @@ DOCKERDATA=[[DOCKERDATA_NAS]]/prowlarr
 name = "qbittorrent"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "qbittorrent"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -283,9 +268,9 @@ GSP_GTN_API_KEY=[[GSP_GTN_API_KEY]]
 name = "qui"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "qui"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -301,9 +286,9 @@ MEDIAROOT=[[MEDIAROOT]]
 name = "radarr"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "radarr"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -316,12 +301,29 @@ MEDIAROOT=[[MEDIAROOT]]
 ##
 
 [[stack]]
+name = "seerr"
+[stack.config]
+server = "nas"
+poll_for_updates = true
+linked_repo = "homelab"
+run_directory = "seerr"
+environment = """
+DOMAINNAME=[[DOMAINNAME]]
+TZ=[[TZ]]
+PUID=[[PUID]]
+PGID=[[PGID]]
+DOCKERDATA=[[DOCKERDATA_NAS]]/seerr
+"""
+
+##
+
+[[stack]]
 name = "sonarr"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "sonarr"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -337,9 +339,9 @@ MEDIAROOT=[[MEDIAROOT]]
 name = "tautulli"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "tautulli"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 TZ=[[TZ]]
@@ -354,9 +356,9 @@ DOCKERDATA=[[DOCKERDATA_NAS]]/tautulli
 name = "traefik"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "traefik"
-poll_for_updates = true
 config_files = [
   { path = "config/traefik.template" },
   { path = "rules/middlewares-authentik.template" },
@@ -381,9 +383,9 @@ DOCKERDATA=[[DOCKERDATA_MGR]]/traefik3
 name = "traefik-kop-nas"
 [stack.config]
 server = "nas"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "traefik-kop-nas"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 """
@@ -394,9 +396,9 @@ DOMAINNAME=[[DOMAINNAME]]
 name = "vaultwarden"
 [stack.config]
 server = "mgr"
+poll_for_updates = true
 linked_repo = "homelab"
 run_directory = "vaultwarden"
-poll_for_updates = true
 environment = """
 DOMAINNAME=[[DOMAINNAME]]
 EMAIL_HOST=[[EMAIL_HOST]]
@@ -467,6 +469,27 @@ name = "Stage 1"
 enabled = true
 executions = [
   { execution.type = "BackupCoreDatabase", execution.params = {}, enabled = true }
+]
+
+##
+
+[[procedure]]
+name = "GitHub Update"
+
+[[procedure.config.stage]]
+name = "Stage 1"
+enabled = true
+executions = [
+  { execution.type = "PullRepo", execution.params.repo = "homelab", enabled = true }
+]
+
+[[procedure.config.stage]]
+name = "Stage 2"
+enabled = true
+executions = [
+  { execution.type = "BatchDeployStackIfChanged", execution.params.pattern = """
+# Match stacks by name, id, wildcard, or \regex\.
+*""", execution.params.tags = [], enabled = true }
 ]
 
 ##
