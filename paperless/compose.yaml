@@ -88,6 +88,6 @@ services:
 networks:
   myNetwork:
     external: true
-  backend:
+  paperless-backend:
   document-processing:
     internal: true
