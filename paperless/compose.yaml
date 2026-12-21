@@ -19,13 +19,6 @@
 #   Office documents (Word, Excel, PowerPoint and their LibreOffice counter-
 #   parts).
 #
-# To install and update paperless with this file, do the following:
-#
-# - Copy this file as 'docker-compose.yml' and the files 'docker-compose.env'
-#   and '.env' into a folder.
-# - Run 'docker compose pull'.
-# - Run 'docker compose up -d'.
-#
 # For more extensive installation and update instructions, refer to the
 # documentation.
 services:
@@ -50,10 +43,9 @@ services:
       - paperless-tika
     volumes:
       - ${DOCKERDATA}/data:/usr/src/paperless/data
-      - ${PAPERLESS_LOCATION}/media:/usr/src/paperless/media
       - ${DOCKERDATA}/export:/usr/src/paperless/export
+      - ${PAPERLESS_LOCATION}/media:/usr/src/paperless/media
       - ${PAPERLESS_LOCATION}/consume:/usr/src/paperless/consume
-    env_file: docker-compose.env
     environment:
       PAPERLESS_REDIS: redis://paperless-broker:6379
       PAPERLESS_DBENGINE: sqlite
@@ -85,6 +77,7 @@ services:
     restart: unless-stopped
     networks:
       - document-processing
+
 networks:
   myNetwork:
     external: true
