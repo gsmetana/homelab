@@ -88,3 +88,6 @@ services:
 networks:
   myNetwork:
     external: true
+  backend:
+  document-processing:
+    internal: true
