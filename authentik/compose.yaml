@@ -1,6 +1,6 @@
 services:
   authentik-db:
-    image: postgres:15
+    image: postgres:18
     container_name: authentik-db
     restart: unless-stopped
     environment:
