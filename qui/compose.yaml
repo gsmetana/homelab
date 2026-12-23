@@ -1,6 +1,6 @@
 services:
   qui:
-    image: ghcr.io/autobrr/qui:v1.39.0
+    image: ghcr.io/autobrr/qui:v1.40.0
     container_name: qui
     restart: unless-stopped
     expose:
