@@ -37,6 +37,7 @@ services:
     networks:
       - paperless-backend
       - document-processing
+      - myNetwork
     depends_on:
       - paperless-broker
       - gotenberg
@@ -52,6 +53,10 @@ services:
       PAPERLESS_TIKA_ENABLED: 1
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       PAPERLESS_TIKA_ENDPOINT: http://paperless-tika:9998
+      PAPERLESS_SECRET_KEY: $PAPERLESS_SECRET_KEY
+      PAPERLESS_TIME_ZONE: $PAPERLESS_TIME_ZONE
+      USERMAP_UID: $USERMAP_UID
+      USERMAP_GID: $USERMAP_GID
     labels:
       - "traefik.enable=true"     
       # web   
