@@ -23,6 +23,7 @@ services:
           - $MEDIAROOT/movies3:/movies3
           - $MEDIAROOT/movies4:/movies4
           - $MEDIAROOT/Music:/music
+          - $MEDIAROOT/Audiobooks:/audiobooks
 
 networks:
   default:
