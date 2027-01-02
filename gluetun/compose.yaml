@@ -1,7 +1,7 @@
 services:
 
   gluetun:
-    image: ghcr.io/qdm12/gluetun@sha256:d69507d3b378563ef33ac2c200241179f3d8566fc23548af3c41f60c4fc034a1
+    image: ghcr.io/qdm12/gluetun@sha256:663048f4e4d141ed513c218893966a73e63dcce6ea679f6bd633db28e05faa2f
     #: qmcgaw/gluetun:pr-3208
     container_name: gluetun  # Assigns a fixed name to the container for easy reference
     restart: unless-stopped  # Ensures Gluetun restarts if it crashes
